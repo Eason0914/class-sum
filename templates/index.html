@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>课堂讲解目录 · class-sum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --page:#faf9f5; --surface:#ffffff; --sidebar:#f5f4ee;
+  --ink:#141413; --ink-2:#3d3d3a; --muted:#73726c; --faint:#a3a29b;
+  --line:#e8e6dc; --line-2:#dedcd1;
+  --hover:rgba(20,20,19,.04); --active:rgba(20,20,19,.08);
+  --link:#2b65c4; --clay:#c96442; --clay-soft:#f6ece6; --clay-line:#ebcfc2;
+  --note:#2b65c4; --note-soft:#edf2fb; --note-line:#cfdcf2;
+  --ok:#2f7d4f; --ok-soft:#ebf5ee; --ok-line:#c6e3cf;
+  --serif:"Source Serif 4", Georgia, "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --sans:Inter, system-ui, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --page:#191919; --surface:#1f1f1e; --sidebar:#191919;
+    --ink:rgba(255,255,255,.93); --ink-2:rgba(255,255,255,.78); --muted:rgba(255,255,255,.57); --faint:rgba(255,255,255,.38);
+    --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.16);
+    --hover:rgba(255,255,255,.05); --active:rgba(255,255,255,.12);
+    --link:#6aabf1; --clay:#e08a6d; --clay-soft:rgba(217,119,87,.12); --clay-line:rgba(217,119,87,.30);
+    --note:#6aabf1; --note-soft:rgba(106,171,241,.10); --note-line:rgba(106,171,241,.28);
+    --ok:#7fcf9c; --ok-soft:rgba(127,207,156,.10); --ok-line:rgba(127,207,156,.30);
+  }
+}
+:root[data-theme="dark"]{
+  --page:#191919; --surface:#1f1f1e; --sidebar:#191919;
+  --ink:rgba(255,255,255,.93); --ink-2:rgba(255,255,255,.78); --muted:rgba(255,255,255,.57); --faint:rgba(255,255,255,.38);
+  --line:rgba(255,255,255,.10); --line-2:rgba(255,255,255,.16);
+  --hover:rgba(255,255,255,.05); --active:rgba(255,255,255,.12);
+  --link:#6aabf1; --clay:#e08a6d; --clay-soft:rgba(217,119,87,.12); --clay-line:rgba(217,119,87,.30);
+  --note:#6aabf1; --note-soft:rgba(106,171,241,.10); --note-line:rgba(106,171,241,.28);
+  --ok:#7fcf9c; --ok-soft:rgba(127,207,156,.10); --ok-line:rgba(127,207,156,.30);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+.topbar{position:sticky;top:0;z-index:20;height:56px;display:flex;align-items:center;gap:14px;padding:0 24px;background:var(--page);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font:600 15px var(--sans);color:var(--ink)}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--clay)}
+.brand .sub{font-weight:400;color:var(--muted);font-size:13px}
+.spacer{flex:1}
+.icon-btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--line-2);border-radius:8px;background:transparent;color:var(--ink-2);font:500 13px var(--sans);cursor:pointer}
+.icon-btn:hover{background:var(--hover)}
+
+.wrap{max-width:1060px;margin:0 auto;padding:32px 24px 80px}
+.hero{margin-bottom:24px}
+.hero h1{font:600 30px/1.25 var(--serif);margin:0 0 6px;letter-spacing:-.01em}
+.hero p{margin:0;color:var(--muted);font-size:14.5px}
+
+.controls{display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+.search-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.search{flex:1;min-width:220px;height:38px;padding:0 14px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);color:var(--ink);font:14px var(--sans)}
+.search:focus{outline:2px solid var(--clay-line);border-color:var(--clay)}
+.stats{font-size:13px;color:var(--muted);white-space:nowrap}
+
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--line-2);border-radius:99px;background:var(--surface);color:var(--ink-2);font:500 13px var(--sans);cursor:pointer;transition:all .15s}
+.pill:hover{background:var(--hover)}
+.pill.active{background:var(--ink);color:var(--page);border-color:var(--ink)}
+.pill .n{font:500 11.5px var(--mono);opacity:.72}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--surface);transition:border-color .15s,transform .15s,box-shadow .15s}
+.card:hover{border-color:var(--clay-line);transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.05)}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:12.5px}
+.subj-tag{display:inline-flex;align-items:center;padding:2px 8px;border-radius:6px;background:var(--clay-soft);color:var(--clay);border:1px solid var(--clay-line);font-weight:600;font-size:12px}
+.date{font-family:var(--mono);color:var(--muted);font-size:12px}
+.card h2{font:600 19px/1.35 var(--serif);margin:0 0 8px;color:var(--ink)}
+.card .sum{margin:0 0 12px;color:var(--ink-2);font-size:13.8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.kps{margin:0 0 14px;padding-left:16px;color:var(--muted);font-size:12.8px}
+.kps li{margin:2px 0;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;list-style:disc}
+.card-foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:7px}
+.meta-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.badges{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.badge{padding:2px 7px;border-radius:6px;background:var(--note-soft);color:var(--note);border:1px solid var(--note-line);font-weight:500;font-size:11.5px}
+.badge.ok{background:var(--ok-soft);color:var(--ok);border-color:var(--ok-line)}
+.bar{height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.bar>span{display:block;height:100%;background:var(--clay);width:0;transition:width .25s}
+
+.empty{text-align:center;padding:60px 20px;color:var(--muted);border:1px dashed var(--line-2);border-radius:14px}
+@media (max-width: 600px){
+  .wrap{padding:22px 16px 64px}
+  .hero h1{font-size:24px}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<script id="index-data" type="application/json">
+{{INDEX_JSON}}
+</script>
+
+<header class="topbar">
+  <div class="brand"><span class="dot"></span><span>课堂讲解目录</span><span class="sub" id="updated"></span></div>
+  <div class="spacer"></div>
+  <button class="icon-btn" id="theme-btn" type="button" aria-label="切换深浅色">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13.5 9.5A5.5 5.5 0 1 1 6.5 2.5a4.5 4.5 0 0 0 7 7z"/></svg>
+  </button>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>我的课堂讲解</h1>
+    <p>按科目筛选、搜索考点，点击卡片进入交互讲解与自测（自测和清单进度保存在本地浏览器）。</p>
+  </section>
+
+  <section class="controls">
+    <div class="search-row">
+      <input class="search" id="search" type="search" placeholder="搜索课程标题、科目、考点关键词…">
+      <span class="stats" id="stats"></span>
+    </div>
+    <div class="pills" id="pills"></div>
+  </section>
+
+  <section class="grid" id="grid"></section>
+</main>
+
+<script>
+(function(){
+  const DATA = JSON.parse(document.getElementById('index-data').textContent);
+  const LESSONS = DATA.lessons || [];
+  try{ const th = localStorage.getItem('class-sum:theme'); if(th) document.documentElement.dataset.theme = th; }catch(e){}
+
+  document.getElementById('updated').textContent = DATA.updated_at ? ('更新于 ' + DATA.updated_at) : '';
+
+  let activeSubject = 'ALL';
+  let query = '';
+
+  function readProgress(item){
+    let st = {};
+    try{ st = JSON.parse(localStorage.getItem(item.storage_key)) || {}; }catch(e){}
+    const qOk = Object.entries(st).filter(([k,v]) => !k.startsWith('chk:') && v && v.ok).length;
+    const cOk = Object.entries(st).filter(([k,v]) => k.startsWith('chk:') && v === true).length;
+    return { qOk, cOk };
+  }
+
+  function esc(s){
+    return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function stripMd(s){
+    return String(s||'').replace(/\*\*([^*]+)\*\*/g,'$1').replace(/`([^`]+)`/g,'$1').replace(/\*([^*]+)\*/g,'$1');
+  }
+
+  function renderPills(){
+    const counts = new Map();
+    LESSONS.forEach(l => counts.set(l.subject, (counts.get(l.subject)||0) + 1));
+    const list = [['ALL', '全部', LESSONS.length], ...[...counts.entries()].sort((a,b) => b[1]-a[1]).map(([s,n]) => [s, s, n])];
+    const el = document.getElementById('pills');
+    el.innerHTML = list.map(([val, label, n]) =>
+      `<button type="button" class="pill${activeSubject===val?' active':''}" data-subj="${esc(val)}">${esc(label)} <span class="n">${n}</span></button>`
+    ).join('');
+  }
+
+  function renderGrid(){
+    const q = query.trim().toLowerCase();
+    const filtered = LESSONS.filter(l => {
+      if(activeSubject !== 'ALL' && l.subject !== activeSubject) return false;
+      if(!q) return true;
+      const hay = [l.subject, l.title, l.date, l.summary, ...(l.key_points||[])].join(' ').toLowerCase();
+      return hay.includes(q);
+    });
+
+    document.getElementById('stats').textContent = `显示 ${filtered.length} / ${LESSONS.length} 节课`;
+    const grid = document.getElementById('grid');
+    if(!filtered.length){
+      grid.innerHTML = '<div class="empty">没有匹配的课程</div>';
+      return;
+    }
+
+    grid.innerHTML = filtered.map(l => {
+      const { qOk, cOk } = readProgress(l);
+      const total = (l.quiz_count || 0) + (l.checklist_count || 0);
+      const done = qOk + cOk;
+      const pct = total ? Math.min(100, Math.round(100 * done / total)) : 0;
+
+      const progressParts = [];
+      if(l.quiz_count) progressParts.push(`自测 ${qOk}/${l.quiz_count}`);
+      if(l.checklist_count) progressParts.push(`清单 ${cOk}/${l.checklist_count}`);
+      const progressText = progressParts.length ? progressParts.join(' · ') : `${l.section_count || 0} 个章节`;
+
+      const badges = [];
+      if(l.has_viz) badges.push('<span class="badge">交互模型</span>');
+      if(total > 0 && done >= total) badges.push('<span class="badge ok">已完成</span>');
+
+      const kps = (l.key_points || []).slice(0, 2).map(k => `<li>${esc(stripMd(k))}</li>`).join('');
+
+      return `<a class="card" href="${esc(l.href)}">
+        <div class="card-top">
+          <span class="subj-tag">${esc(l.subject)}</span>
+          <span class="date">${esc(l.date)}</span>
+        </div>
+        <h2>${esc(l.title)}</h2>
+        ${l.summary ? `<p class="sum">${esc(stripMd(l.summary))}</p>` : ''}
+        ${kps ? `<ul class="kps">${kps}</ul>` : ''}
+        <div class="card-foot">
+          <div class="meta-row">
+            <span>${esc(progressText)}</span>
+            <div class="badges">${badges.join('')}</div>
+          </div>
+          ${total > 0 ? `<div class="bar"><span style="width:${pct}%"></span></div>` : ''}
+        </div>
+      </a>`;
+    }).join('');
+  }
+
+  document.getElementById('pills').addEventListener('click', e => {
+    const b = e.target.closest('.pill'); if(!b) return;
+    activeSubject = b.dataset.subj;
+    renderPills(); renderGrid();
+  });
+  document.getElementById('search').addEventListener('input', e => {
+    query = e.target.value;
+    renderGrid();
+  });
+  document.getElementById('theme-btn').addEventListener('click', () => {
+    const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try{ localStorage.setItem('class-sum:theme', next); }catch(e){}
+  });
+  window.addEventListener('focus', renderGrid);
+
+  renderPills();
+  renderGrid();
+})();
+</script>
+</body>
+</html>

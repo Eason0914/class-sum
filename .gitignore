@@ -1,0 +1,8 @@
+# 个人配置与运行时状态
+config/subjects.json
+pending.json
+
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

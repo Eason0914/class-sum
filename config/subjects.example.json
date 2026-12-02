@@ -1,0 +1,50 @@
+{
+  "_说明": "复制本文件为 subjects.json 并改成你自己的路径。key 是 skill 内部用的科目代号；folder 是 materials_root 下的科目资料文件夹（会整个绑定到 DeepTutor 知识库，也可以写绝对路径）；kb 为 null 表示还没有知识库，首次使用时会先问你再建。lang 是授课语言(en/zh)。profile 控制交互式 HTML 的出题密度与模型风格（stem-lab / stem-code / seminar-writing / humanities）。",
+  "materials_root": "D:\\StudyMaterials",
+  "html_root": "D:\\StudyMaterials\\lesson-html",
+  "deeptutor": {
+    "base_url": "http://127.0.0.1:8001",
+    "home": "D:\\DeepTutor",
+    "python": "D:\\DeepTutor\\.venv\\Scripts\\python.exe",
+    "cli": "D:\\DeepTutor\\.venv\\Scripts\\deeptutor.exe",
+    "app": "D:\\DeepTutor\\app\\release\\win-unpacked\\DeepTutor.exe"
+  },
+  "subjects": {
+    "chemistry": {
+      "name": "AP Chemistry",
+      "aliases": ["化学", "chem", "ap chem", "ap chemistry"],
+      "folder": "AP Chemistry",
+      "kb": "ap-chemistry",
+      "lang": "en",
+      "profile": "stem-lab",
+      "html_guide": "理科实验与计算型：每节配 1-3 道概念/计算/现象推理题；遇到微观机理、实验装置或定量关系（如原电池电子与离子流向、量热计、化学平衡、滴定曲线、配平检查器）时，积极用 SVG/Canvas + JS 生成可调参数的交互模型。"
+    },
+    "csa": {
+      "name": "AP Computer Science A",
+      "aliases": ["计算机", "cs", "csa", "java", "ap csa"],
+      "folder": "AP Computer Science A",
+      "kb": null,
+      "lang": "en",
+      "profile": "stem-code",
+      "html_guide": "编程与算法型：每节配 1-3 道代码追踪、找错或边界条件题；遇到循环、数组/ArrayList、递归、排序搜索、对象引用与继承时，积极生成可点击“下一步”的代码执行/内存状态步进可视化。"
+    },
+    "seminar": {
+      "name": "AP Seminar",
+      "aliases": ["seminar", "ap seminar"],
+      "folder": "AP Seminar",
+      "kb": null,
+      "lang": "en",
+      "profile": "seminar-writing",
+      "html_guide": "研讨与写作规范型：不要每节凑选择题；整节课只出 0-3 道高质量情景判断/改错/审稿题，规范和实操章节优先用可勾选的 checklist（自查清单）替代刷题。不要硬塞无意义的滑块可视化。"
+    },
+    "world-history": {
+      "name": "AP World History",
+      "aliases": ["历史", "世界史", "world history", "apwh", "history"],
+      "folder": "AP World History",
+      "kb": null,
+      "lang": "en",
+      "profile": "humanities",
+      "html_guide": "人文史料与因果型：少而精（每节 0-2 道），侧重因果链条、历史延续与变迁、不同视角对比，避免机械背年代；可视化优先用可点击的时间线或因果关系图。"
+    }
+  }
+}
